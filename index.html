@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tito Car Lot — Vehicles on the Lot</title>
+    <meta
+      name="description"
+      content="Search 0KM and showroom-ready vehicles at Tito Car Lot. Toyota, Mercedes-Benz, Hyundai, and Peugeot ready for viewing."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..600;1,9..40,400..600&family=Outfit:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <!-- Sticky Navbar -->
+      <header class="navbar">
+        <div class="container navbar-inner">
+          <a href="#top" class="brand-logo">Tito Car Lot</a>
+
+          <nav class="nav-links" aria-label="Primary">
+            <a href="#vehicles">Inventory</a>
+            <a href="#lot">The Lot</a>
+            <a href="#visit">Hours</a>
+            <a href="#contact">Contact</a>
+          </nav>
+
+          <a href="tel:0911204829" class="nav-phone-btn">
+            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+            </svg>
+            <span>0911 204 829</span>
+          </a>
+        </div>
+      </header>
+
+      <main class="main-content">
+        <!-- Search & Spotlight Hero -->
+        <section id="top" class="hero-section">
+          <div class="container hero-container">
+            <form id="search-form" class="search-form" role="search" aria-label="Vehicle inventory search">
+              <div class="search-bar">
+                <div class="search-input-wrap">
+                  <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <circle cx="11" cy="11" r="8" />
+                    <path d="m21 21-4.3-4.3" />
+                  </svg>
+                  <label for="vehicle-search-input" class="sr-only">Search make, model, or color</label>
+                  <input
+                    id="vehicle-search-input"
+                    type="text"
+                    placeholder="Search Prado, V8, ML350, RAV4, Tucson, 0KM..."
+                    autocomplete="off"
+                  />
+                  <button
+                    type="button"
+                    id="clear-search-btn"
+                    class="clear-input-btn hidden"
+                    aria-label="Clear search"
+                  >
+                    <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                      <path d="M18 6 6 18M6 6l12 12" />
+                    </svg>
+                  </button>
+                </div>
+
+                <button
+                  type="button"
+                  id="toggle-filters-btn"
+                  class="filter-toggle-btn"
+                  aria-expanded="false"
+                  aria-controls="search-filter-menu"
+                  aria-label="Filter options"
+                >
+                  <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <line x1="4" x2="20" y1="12" y2="12" />
+                    <line x1="4" x2="20" y1="6" y2="6" />
+                    <line x1="4" x2="20" y1="18" y2="18" />
+                  </svg>
+                  <span id="filter-btn-label" class="filter-btn-text">Filters</span>
+                </button>
+
+                <button type="submit" id="search-submit-btn" class="search-submit-btn">
+                  Search (<span id="search-count">11</span>)
+                </button>
+              </div>
+
+              <div id="search-filter-menu" class="filter-drawer hidden">
+                <div class="filter-field">
+                  <label for="make-select">Make</label>
+                  <select id="make-select">
+                    <option value="All">All Makes</option>
+                  </select>
+                </div>
+
+                <div class="filter-field">
+                  <label for="body-select">Body Type</label>
+                  <select id="body-select">
+                    <option value="All">All Types</option>
+                    <option value="SUV">SUV</option>
+                    <option value="Crossover">Crossover</option>
+                    <option value="Hatchback">Hatchback</option>
+                    <option value="Van">Van</option>
+                  </select>
+                </div>
+
+                <div class="filter-field">
+                  <label for="condition-select">Condition</label>
+                  <select id="condition-select">
+                    <option value="All">All Conditions</option>
+                    <option value="0KM New">0KM New</option>
+                    <option value="Showroom Ready">Showroom Ready</option>
+                  </select>
+                </div>
+
+                <div id="filter-reset-row" class="filter-reset-row hidden">
+                  <button type="button" id="drawer-reset-btn" class="text-danger-link">
+                    Reset all filters
+                  </button>
+                </div>
+              </div>
+            </form>
+
+            <div class="hero-grid">
+              <div class="hero-copy">
+                <p class="eyebrow">Tito Car Lot · ቲቶ የመኪና መሸጫ</p>
+                <h1 class="hero-title">Find your next vehicle.</h1>
+                <div class="hero-cta-wrap">
+                  <a href="#vehicles" class="hero-browse-link">
+                    <span>Browse all <span id="total-count-label">11</span> vehicles</span>
+                    <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                      <path d="M7 17 17 7M7 7h10v10" />
+                    </svg>
+                  </a>
+                </div>
+              </div>
+
+              <div class="spotlight-wrapper" id="spotlight-wrapper">
+                <div class="spotlight-card">
+                  <div class="spotlight-stage" id="spotlight-stage"></div>
+
+                  <div class="spotlight-meta">
+                    <div>
+                      <p id="spotlight-subtitle" class="spotlight-subtitle"></p>
+                      <p id="spotlight-title" class="spotlight-title"></p>
+                    </div>
+                    <button type="button" id="spotlight-inspect-btn" class="inspect-link-btn">
+                      <span>Inspect vehicle</span>
+                      <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <path d="M7 17 17 7M7 7h10v10" />
+                      </svg>
+                    </button>
+                  </div>
+
+                  <div id="spotlight-tabs" class="spotlight-tabs" role="tablist" aria-label="Featured showroom vehicles"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Available Vehicles Grid -->
+        <section id="vehicles" class="vehicles-section">
+          <div class="container">
+            <div class="section-header">
+              <h2 class="section-title">Available Vehicles</h2>
+              <div class="results-meta">
+                <span id="results-summary">11 vehicles</span>
+                <button type="button" id="grid-clear-btn" class="text-danger-link hidden">
+                  Clear filters
+                </button>
+              </div>
+            </div>
+
+            <div id="vehicles-grid" class="vehicles-grid"></div>
+
+            <div id="empty-state" class="empty-state hidden">
+              <p class="empty-title">No matching vehicles found</p>
+              <p class="empty-subtitle">Try another make, model, or clear your current filters.</p>
+              <button type="button" id="empty-reset-btn" class="btn-dark">
+                Show all vehicles
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- The Lot Photos -->
+        <section id="lot" class="lot-section">
+          <div class="container">
+            <div class="section-header">
+              <h2 class="section-title">The Lot</h2>
+              <p class="section-sub">Walk-in inspections open Monday through Saturday</p>
+            </div>
+
+            <div id="lot-grid" class="lot-grid"></div>
+          </div>
+        </section>
+
+        <!-- Visit & Contact -->
+        <section id="visit" class="visit-section">
+          <div id="contact" class="container visit-inner">
+            <div class="visit-info">
+              <h2 class="visit-title">Tito Car Lot</h2>
+              <div class="visit-details">
+                <span class="visit-detail-item">
+                  <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10" />
+                    <polyline points="12 6 12 12 16 14" />
+                  </svg>
+                  Mon – Sat · 8:30 AM – 6:30 PM
+                </span>
+                <span class="visit-detail-item">
+                  <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+                    <circle cx="12" cy="10" r="3" />
+                  </svg>
+                  ቲቶ የመኪና መሸጫ
+                </span>
+              </div>
+            </div>
+
+            <div class="visit-phones">
+              <a href="tel:0911204829" class="btn-phone-primary">
+                <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                </svg>
+                <span>0911 204 829</span>
+              </a>
+              <a href="tel:0911622541" class="btn-phone-secondary">
+                <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                </svg>
+                <span>0911 622 541</span>
+              </a>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <!-- Footer -->
+      <footer class="footer">
+        <div class="container footer-inner">
+          <span>Tito Car Lot · ቲቶ የመኪና መሸጫ</span>
+          <span class="tabular-nums">Tel 0911 204 829 / 0911 622 541</span>
+        </div>
+      </footer>
+    </div>
+
+    <!-- Vehicle Inspection Modal -->
+    <div id="vehicle-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="vehicle-modal-title">
+      <div class="modal-dialog" id="modal-dialog">
+        <div class="modal-layout">
+          <div class="modal-media">
+            <div class="modal-image-box">
+              <img id="modal-image" src="" alt="" />
+            </div>
+          </div>
+
+          <div class="modal-body">
+            <button type="button" id="modal-close-btn" class="modal-close-btn" aria-label="Close vehicle details">
+              <svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M18 6 6 18M6 6l12 12" />
+              </svg>
+            </button>
+
+            <div class="modal-header">
+              <p id="modal-eyebrow" class="modal-eyebrow"></p>
+              <h2 id="vehicle-modal-title" class="modal-title"></h2>
+            </div>
+
+            <dl class="modal-specs">
+              <div>
+                <dt>Condition</dt>
+                <dd id="modal-condition"></dd>
+              </div>
+              <div>
+                <dt>Transmission</dt>
+                <dd id="modal-transmission"></dd>
+              </div>
+              <div>
+                <dt>Fuel</dt>
+                <dd id="modal-fuel"></dd>
+              </div>
+              <div>
+                <dt>Color</dt>
+                <dd id="modal-color"></dd>
+              </div>
+            </dl>
+
+            <div class="modal-call-row">
+              <a href="tel:0911204829" class="btn-phone-primary modal-phone-btn">
+                <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                </svg>
+                <span>0911 204 829</span>
+              </a>
+              <a href="tel:0911622541" class="btn-phone-neutral modal-phone-btn">
+                <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                </svg>
+                <span>0911 622 541</span>
+              </a>
+            </div>
+
+            <form id="inquiry-form" class="inquiry-form">
+              <p class="inquiry-label">Book a viewing or ask for price</p>
+              <div class="inquiry-row">
+                <input id="inquiry-name" type="text" required placeholder="Your name" aria-label="Your name" />
+                <input id="inquiry-phone" type="tel" required placeholder="Phone" aria-label="Phone number" />
+                <button type="submit" class="inquiry-submit-btn">Request</button>
+              </div>
+            </form>
+
+            <div id="inquiry-success" class="inquiry-success hidden">
+              <span class="check-badge" aria-hidden="true">
+                <svg class="icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
+              </span>
+              <span id="inquiry-success-text"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
